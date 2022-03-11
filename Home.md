@@ -1,37 +1,5 @@
-## For training:
-In the config.yml file:
-1. Update the "task" --> "type" to "training".  
-Then in the "training-options" section:  
-2. Specify the dataset that the model is to be trained on in the "dataset" field
-3. Specify the model to be trained in the "model" field
-4. Specify the quantization bitwidth in the "precision" field.
-5. To initate the training run "run_exp.py" file.
+The figure below shows the usability of the API in terms of a basic workflow. As shown in the figure, given the model description (architecture) and input dataset (MNIST or CIFAR10), full-precision models can be trained. A quantized version of the network can be trained by providing the quantization hyperparameters (weight and activation bitwidths). The trained networks can be used to craft adversarial examples by specifying the attack algorithm. To study the transferability of an attack, the adversarial examples created at source can be provided as input to the target network. The adversarial inference process computes the adversarial accuracy of the target network, along with this other relevant information like the correctly and incorrectly classified samples; L∞ and L2 distance between the successful adversarial and clean samples; and the overall accuracy of the target (in absence of attacks) are logged. Thus, the cumulative information generated during inference is enough to observe the transferability of samples between the defined source and target network and debug (if necessary) the entire process.
 
-## For creating adversarial examples:
-In the config.yml file:
-1. Update the "task" --> "type" to "create"  
-Then in the "attack-options" section:  
-2. Set the "attack-mode" to "create".  
-In the "create-attack" section:  
-3. Load a saved model on which the attack is to be created in the "load-model" field. This can be a Tensorflow checkpoint.
-4. Specify the base-model, that is the type of the model to load in the "base-model" field.
-5. Specify the attack algorithm to use in the "algorithm" field.
-6. Specify the dataset to created the adversarial examples in the "dataset" field. Data points will be sampled from this dataset.
-7. Specify the quantization bitwidth of the loaded model in the "precision" field.
-8. To initate the attack creation run "run_exp.py" file.
+![Workflow](https://user-images.githubusercontent.com/33551684/157862971-190c212f-1293-4f89-bcd4-a65e0226e714.png).
 
-## For adversarial transfer:
-In the config.yml file:
-1. Update the "task" --> "type" to "transfer"  
-Then in the "attack-options" section:  
-2. Set the "attack-mode" to "transfer".  
-In the "transfer-attack" section:  
-Specify source properties in the "Source" section:  
-3. Add the location of the .npz file containing adversarial examples in the "source-images" field.
-4. Specify the dataset used to create the adversarial examples in the "dataset" field.
-Specify target properties in the "Target" section:  
-7. Load a saved model on which the attack is to be transferred (target model) in the "target-model" field. This can be a Tensorflow checkpoint.
-8. Specify the base-model, that is the type of the target mode "base-model" field.
-9. Specify the quantization bitwidth of the loaded model in the "precision" field.
-10. To initate the attack creation run "run_exp.py" file.
-
+The main functionality provided by the API is the ability to create adversarial examples on a network of specified bitwidth and use them to attack another (target) network. Further, the API is flexible enough such that the workflow can be expanded or automated with minimal effort. For instance, the adversarial transfers can be automated when attacks are required to be transferred from multiple sources to multiple targets by simply creating an interface to call the corresponding modules. To conduct the transferability experiments, configuration files (e.g. YAML) were used to specify details like the target models and the adversarial source. A simple parser then read the configuration file and made calls to the related modules of the API. At the end of a run, adversarial accuracy for each pair of source and target transfers was then generated.
