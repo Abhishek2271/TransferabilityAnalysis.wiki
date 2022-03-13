@@ -9,7 +9,7 @@ Then in the "training-options" section:
 
 ## For creating adversarial examples:
 In the config.yml file:
-1. Update the "task" --> "type" to "create"  
+1. Update the "task" --> "type" to "attack"  
 Then in the "attack-options" section:  
 2. Set the "attack-mode" to "create".  
 In the "create-attack" section:  
@@ -22,7 +22,7 @@ In the "create-attack" section:
 
 ## For adversarial transfer:
 In the config.yml file:
-1. Update the "task" --> "type" to "transfer"  
+1. Update the "task" --> "type" to "attack"  
 Then in the "attack-options" section:  
 2. Set the "attack-mode" to "transfer".  
 In the "transfer-attack" section:  
