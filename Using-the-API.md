@@ -1,3 +1,11 @@
+The API has three main modules:
+1. train_net.py
+2. attack_net.py (/CreateAttacks/attack_net.py)
+3. inference_net.py (/Inference/inference_net.py)
+
+These three modules can be used to train, attack and perform inferences. A use case is already developed which can be reverse engineered to infer how to use the API.
+The steps below are for performing single inference/ attack transfer using the config.yml file and the corresponding run_exp.py parser; config_transfer_attack_multi_runs.yaml and the respective parser run_transfer_attacks_multi_runs.py can be used to perform transfers on multiple target models at once.
+
 ## For training:
 In the config.yml file:
 1. Update the "task" --> "type" to "training".  
