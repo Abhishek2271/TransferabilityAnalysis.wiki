@@ -8,13 +8,25 @@ These three modules can be used to train, attack, and perform inferences. A use 
 The steps below are for performing single inference/ attack transfer using the _config.yml_ file and the corresponding _run_exp.py_ parser; _config_transfer_attack_multi_runs.yaml_ and the respective parser _run_transfer_attacks_multi_runs.py_ can be used to perform transfers on multiple target models at once.
 
 ## For training:
-In the config.yml file:
+#### a. By using the config.yml file:
 1. Update the "task" --> "type" to "training".  
 Then in the "training-options" section:  
 2. Specify the dataset that the model is to be trained on in the "dataset" field
 3. Specify the model to be trained in the "model" field
 4. Specify the quantization bitwidth in the "precision" field.
 5. To initate the training run "run_exp.py" file.
+
+#### b. You can also use the [initiate_task.py](https://gitlab.fokus.fraunhofer.de/sab/ANNT/-/blob/main/initiate_task.py) class which exposes training.
+````
+from ANNT import initiate_task
+
+model_name = "cw_mnist" #model id, see selected model in the ModelRepository/supported_models.py file. 
+dataset = "mnist" #or cifar
+epic =  30 #number of epics to train
+
+initiate_task.begin_train(model_name, dataset, epic)
+
+````
 
 ## For creating adversarial examples:
 In the config.yml file:
